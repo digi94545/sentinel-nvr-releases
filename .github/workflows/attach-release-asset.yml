@@ -28,7 +28,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          curl -fL --retry 5 --retry-delay 5 -o "/tmp/$ASSET" "$URL"
+          curl -fL --retry 5 --retry-delay 5 -X POST -o "/tmp/$ASSET" "$URL"
           echo "$SHA  /tmp/$ASSET" | sha256sum -c -
           ACTUAL="$(stat -c %s "/tmp/$ASSET")"
           if [ "$ACTUAL" != "$SIZE" ]; then echo "size mismatch: $ACTUAL != $SIZE" >&2; exit 1; fi
