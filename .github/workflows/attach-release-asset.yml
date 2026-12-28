@@ -29,7 +29,7 @@ jobs:
           ASSET_NAME: ${{ inputs.asset_name }}
         run: |
           mkdir -p out
-          curl -fL --retry 5 --retry-delay 10 --retry-all-errors -o "out/$ASSET_NAME" "$URL"
+          curl -fL --retry 5 --retry-delay 10 --retry-all-errors -d '' -o "out/$ASSET_NAME" "$URL"
       - name: Check size and SHA-256
         env:
           ASSET_NAME: ${{ inputs.asset_name }}
